@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class BaseEx3Loop {
 
-    // Print result for one integer (sign + parity)
+    // Print result for one integer
     private static void printResult(int number) {
         String oddOrEven = (number % 2 == 0) ? "pair" : "impair";
         if (number > 0) {
@@ -19,27 +19,33 @@ public class BaseEx3Loop {
 
         if (args.length > 0) {
             // -------------- CLI mode: process all arguments (3.3) ----------------------------
-            for (String arg : args) {
-                Scanner ts = new Scanner(arg);          // single arg
-                if (ts.hasNextInt() && !ts.hasNext()) { // ensure it's one int
-                    int n = ts.nextInt();
-                    printResult(n);
-                } else {
-                    System.out.println("Argument invalide: " + arg);
-                }
-                ts.close();
-            }
+	        	for (String arg : args) {
+	        	    Scanner argScanner = new Scanner(arg); // single-arg scanner
+	
+	        	    if (argScanner.hasNextInt()) {                     // check if first token is an integer
+	        	        int n = argScanner.nextInt();                  // consume the integer token
+	        	        if (!argScanner.hasNext()) {                   // ensure there's nothing else
+	        	            printResult(n);
+	        	        } else {
+	        	            System.out.println("Argument invalide: " + arg); // extra junk after the integer
+	        	        }
+	        	    } else {
+	        	        System.out.println("Argument invalide: " + arg);     // not an integer at all
+	        	    }
+	
+	        	    argScanner.close();
+	        	}
         } else {
             // ------------- Interactive mode : 3.1 / 3.2 ------------------------------------
-            Scanner sc = new Scanner(System.in);
+            Scanner cliScanner = new Scanner(System.in);
             while (true) {
                 System.out.print("Entrez un nombre entier (ou 'q' pour quitter) : ");
 
-                if (sc.hasNextInt()) {
-                    int n = sc.nextInt();    // read a valid int
+                if (cliScanner.hasNextInt()) {
+                    int n = cliScanner.nextInt();    // read a valid integer
                     printResult(n);
                 } else {
-                    String token = sc.next(); // consume invalid token
+                    String token = cliScanner.next(); // consume invalid token
                     if (token.equalsIgnoreCase("q")) {
                         System.out.println("Au revoir...!");
                         break;                
@@ -47,7 +53,7 @@ public class BaseEx3Loop {
                     System.out.println("Entrée invalide: " + token);
                 }
             }
-            sc.close();
+            cliScanner.close();
         }
     }
 }
